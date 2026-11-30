@@ -2,6 +2,8 @@
 
 import { redirect } from 'next/navigation';
 import { createPublicSupabaseClient } from '@/utils/supabase/public';
+import { cairoLocalToIso } from '@/lib/cairo-time';
+import { getPublicForm } from '@/lib/public-forms';
 
 function clean(value: FormDataEntryValue | null) {
   return String(value || '').trim();
@@ -222,5 +224,81 @@ export async function submitExchangeReview(_prev: ExchangeReviewState, formData:
     return { status: 'error', error: 'submit' };
   }
 
+  return { status: 'success' };
+}
+
+export type PublicFormState = {
+  status: 'idle' | 'success' | 'error';
+  error?: 'cms' | 'invalid' | 'submit';
+};
+
+/** One action for every form in `publicForms`: validates against the same spec the form renders. */
+export async function submitPublicForm(_prev: PublicFormState, formData: FormData): Promise<PublicFormState> {
+  // Honeypot: real visitors never see or fill this field.
+  if (clean(formData.get('website'))) return { status: 'success' };
+
+  const formKey = clean(formData.get('form_key'));
+  const spec = getPublicForm(formKey);
+  if (!spec) return { status: 'error', error: 'invalid' };
+
+  const supabase = createPublicSupabaseClient();
+  if (!supabase) return { status: 'error', error: 'cms' };
+
+  const locale = clean(formData.get('locale')) === 'ar' ? 'ar' : 'en';
+  const values: Record<string, string | string[] | null> = {};
+
+  for (const field of spec.fields) {
+    const allowed = field.options?.map((option) => option.value);
+    if (field.type === 'checkboxes') {
+      const picked = formData.getAll(field.name).map(String).filter((value) => allowed?.includes(value));
+      if (field.required && !picked.length) return { status: 'error', error: 'invalid' };
+      values[field.name] = picked;
+      continue;
+    }
+
+    const raw = clean(formData.get(field.name));
+    if (!raw) {
+      if (field.required) return { status: 'error', error: 'invalid' };
+      values[field.name] = null;
+      continue;
+    }
+    if (raw.length > (field.max ?? 200)) return { status: 'error', error: 'invalid' };
+    if (allowed && !allowed.includes(raw)) return { status: 'error', error: 'invalid' };
+    if (field.type === 'email' && !isValidEmail(raw)) return { status: 'error', error: 'invalid' };
+    if (field.type === 'url' && !/^https?:\/\/\S+$/i.test(raw)) return { status: 'error', error: 'invalid' };
+    if (field.type === 'datetime') {
+      const iso = cairoLocalToIso(raw);
+      if (!iso || iso <= new Date().toISOString()) return { status: 'error', error: 'invalid' };
+      values[field.name] = iso;
+      continue;
+    }
+    values[field.name] = raw;
+  }
+
+  if (formData.get('consent') !== 'yes') return { status: 'error', error: 'invalid' };
+
+  let row: Record<string, unknown>;
+  if (spec.table === 'bmsa_inbox') {
+    const { role, ...rest } = values;
+    row = { ...rest, kind: spec.kind ?? role, locale };
+  } else {
+    // Public tables: always a draft for the team to check before it shows on the site.
+    row = { published: false };
+    for (const [name, value] of Object.entries(values)) {
+      if (spec.localized?.includes(name)) {
+        row[`${name}_en`] = value;
+        if (locale === 'ar') row[`${name}_ar`] = value;
+      } else {
+        row[name] = value;
+      }
+    }
+    if (spec.table === 'bmsa_exchange_stories') row.slug = `story-${crypto.randomUUID().replace(/-/g, '').slice(0, 8)}`;
+  }
+
+  const { error } = await supabase.from(spec.table).insert(row);
+  if (error) {
+    console.warn(`Public form "${formKey}" failed:`, error.message);
+    return { status: 'error', error: 'submit' };
+  }
   return { status: 'success' };
 }

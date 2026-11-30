@@ -14,7 +14,12 @@ export type PageKey =
   | 'opportunities'
   | 'documents'
   | 'verify'
-  | 'glossary';
+  | 'glossary'
+  | 'partners'
+  | 'mentoring'
+  | 'alumni'
+  | 'shareOpportunity'
+  | 'shareStory';
 
 export const pagePaths: Record<PageKey, string> = {
   home: '/',
@@ -30,13 +35,18 @@ export const pagePaths: Record<PageKey, string> = {
   documents: '/documents',
   verify: '/verify',
   glossary: '/glossary',
+  partners: '/partners',
+  mentoring: '/mentoring',
+  alumni: '/alumni',
+  shareOpportunity: '/opportunities/submit',
+  shareStory: '/exchange/story',
 };
 
 /** Pages in the header menu. */
 export const mainNavKeys: PageKey[] = ['home', 'about', 'committees', 'divisions', 'activities', 'news', 'exchange', 'merch', 'join'];
 
 /** Pages in the footer "Resources" column. */
-export const resourceNavKeys: PageKey[] = ['opportunities', 'documents', 'verify', 'glossary'];
+export const resourceNavKeys: PageKey[] = ['opportunities', 'documents', 'verify', 'glossary', 'partners', 'mentoring', 'alumni'];
 
 /** Prefixes an English path with `/ar` for Arabic pages. */
 export function localizePath(locale: Locale, path: string) {
@@ -111,6 +121,26 @@ const pageMeta: Record<Locale, Record<PageKey, { title: string; description: str
       title: 'Glossary',
       description: 'The abbreviations used in IFMSA and BMSA Benisuef, explained: SCOPE, LEO, NMO, CA, and more.',
     },
+    partners: {
+      title: 'Partner with BMSA',
+      description: 'Companies, hospitals, NGOs and student bodies: work with BMSA Benisuef on campaigns, trainings, events and exchanges.',
+    },
+    mentoring: {
+      title: 'Mentoring program',
+      description: 'Sign up as a mentor or a mentee in the BMSA Benisuef mentoring program.',
+    },
+    alumni: {
+      title: 'BMSA alumni',
+      description: 'Former BMSA Benisuef members: register to stay connected and support current students.',
+    },
+    shareOpportunity: {
+      title: 'Share an opportunity',
+      description: 'Send BMSA Benisuef a conference, competition, internship or call for students.',
+    },
+    shareStory: {
+      title: 'Share your exchange story',
+      description: 'Went on SCOPE or SCORE with BMSA Benisuef? Share your exchange story with the next students.',
+    },
   },
   ar: {
     home: {
@@ -166,6 +196,26 @@ const pageMeta: Record<Locale, Record<PageKey, { title: string; description: str
     glossary: {
       title: 'قاموس الاختصارات',
       description: 'شرح الاختصارات المستخدمة في IFMSA وبمسا بني سويف: SCOPE وLEO وNMO وCA وغيرها.',
+    },
+    partners: {
+      title: 'اتعاون مع بمسا',
+      description: 'الشركات والمستشفيات والجمعيات والكيانات الطلابية: اتعاونوا مع بمسا بني سويف في الحملات والتدريبات والإيفنتات والتبادل.',
+    },
+    mentoring: {
+      title: 'برنامج الـ Mentoring',
+      description: 'سجّل كـ mentor أو mentee في برنامج الـ Mentoring في بمسا بني سويف.',
+    },
+    alumni: {
+      title: 'خريجي بمسا',
+      description: 'أعضاء بمسا بني سويف السابقين: سجّلوا عشان تفضلوا على تواصل وتدعموا الطلبة الحاليين.',
+    },
+    shareOpportunity: {
+      title: 'ابعت فرصة',
+      description: 'ابعت لبمسا بني سويف مؤتمر أو مسابقة أو تدريب أو فرصة للطلبة.',
+    },
+    shareStory: {
+      title: 'احكي تجربة التبادل بتاعتك',
+      description: 'سافرت SCOPE أو SCORE مع بمسا بني سويف؟ احكي تجربتك للطلبة اللي جايين.',
     },
   },
 };

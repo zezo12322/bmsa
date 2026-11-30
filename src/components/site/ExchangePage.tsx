@@ -373,14 +373,11 @@ export default function ExchangePage({ locale, content }: { locale: Locale; cont
               </h3>
               <p>
                 {locale === 'ar'
-                  ? 'لو سافرت تبادل من خلال بمسا، ابعتلنا تجربتك وصورة، وهننشرها هنا عشان تساعد اللي بعدك.'
-                  : 'If you went on exchange through BMSA, send us your story and a photo, and we will publish it here to help the next group.'}
+                  ? 'لو سافرت تبادل من خلال بمسا، احكيلنا تجربتك، وهننشرها هنا عشان تساعد اللي بعدك.'
+                  : 'If you went on exchange through BMSA, share your story and we will publish it here to help the next group.'}
               </p>
             </div>
-            <a
-              className="button secondary"
-              href={`mailto:${email}?subject=${encodeURIComponent(locale === 'ar' ? 'تجربة تبادل' : 'My exchange story')}`}
-            >
+            <a className="button secondary" href={localizePath(locale, '/exchange/story')}>
               <Mail size={17} />
               {locale === 'ar' ? 'ابعت تجربتك' : 'Share your story'}
             </a>
