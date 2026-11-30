@@ -2,6 +2,9 @@ import { BadgeCheck, FileText, SearchX } from 'lucide-react';
 import { PageHero } from '@/components/site/Pages';
 import OpportunityList from '@/components/site/OpportunityList';
 import ExchangeReviewForm from '@/components/site/ExchangeReviewForm';
+import PublicForm from '@/components/site/PublicForm';
+import type { PublicFormKey } from '@/lib/public-forms';
+import { localizePath } from '@/lib/routes';
 import type { BmsaContent, DocumentCategory, Locale, LocalizedText } from '@/lib/types';
 import { text } from '@/lib/types';
 
@@ -33,6 +36,10 @@ export function OpportunitiesPage({ locale, content }: { locale: Locale; content
               )}
             </p>
           )}
+          <p className="review-cta">
+            {say(locale, 'Know an opportunity students should see?', 'تعرف فرصة الطلبة لازم يشوفوها؟')}{' '}
+            <a href={localizePath(locale, '/opportunities/submit')}>{say(locale, 'Share it with us', 'ابعتهالنا')}</a>
+          </p>
         </div>
       </section>
     </main>
@@ -279,6 +286,65 @@ export function ExchangeReviewPage({ locale, content }: { locale: Locale; conten
         <div className="site-container">
           <div className="form-card review-card">
             <ExchangeReviewForm locale={locale} destinations={content.exchangeDestinations} />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+const formPages: Record<PublicFormKey, { badge: LocalizedText; title: LocalizedText; lead: LocalizedText }> = {
+  partner: {
+    badge: { en: 'Partners', ar: 'الشركاء' },
+    title: { en: 'Partner with BMSA', ar: 'اتعاون مع بمسا' },
+    lead: {
+      en: 'Companies, hospitals, NGOs and student bodies can work with BMSA Benisuef on campaigns, trainings, events and exchanges. Tell us your idea and the team will get back to you.',
+      ar: 'الشركات والمستشفيات والجمعيات والكيانات الطلابية تقدر تتعاون مع بمسا بني سويف في الحملات والتدريبات والإيفنتات والتبادل. احكيلنا فكرتك والفريق هيرد عليكم.',
+    },
+  },
+  mentoring: {
+    badge: { en: 'Mentoring', ar: 'Mentoring' },
+    title: { en: 'Mentoring program', ar: 'برنامج الـ Mentoring' },
+    lead: {
+      en: 'Senior students and graduates guide younger members in study, research, exchange and career choices. Sign up as a mentor or a mentee and the team will contact you.',
+      ar: 'طلبة السنين الكبيرة والخريجين بيوجهوا الأعضاء الأصغر في المذاكرة والبحث العلمي والتبادل واختيار التخصص. سجّل كـ mentor أو mentee والفريق هيتواصل معاك.',
+    },
+  },
+  alumni: {
+    badge: { en: 'Alumni', ar: 'الخريجين' },
+    title: { en: 'BMSA alumni', ar: 'خريجي بمسا' },
+    lead: {
+      en: 'Were you part of BMSA Benisuef? Stay connected. Register so the team can invite you to give a talk, run a training or mentor students.',
+      ar: 'كنت عضو في بمسا بني سويف؟ خليك على تواصل. سجّل عشان الفريق يقدر يدعوك تدي محاضرة أو تدريب أو تعمل mentoring للطلبة.',
+    },
+  },
+  opportunity: {
+    badge: { en: 'Opportunities', ar: 'الفرص' },
+    title: { en: 'Share an opportunity', ar: 'ابعت فرصة' },
+    lead: {
+      en: 'Know a conference, competition, internship or call that students should see? Send it. The team checks it before it appears on Opportunities.',
+      ar: 'تعرف مؤتمر أو مسابقة أو تدريب أو فرصة الطلبة لازم يعرفوها؟ ابعتها. الفريق بيراجعها قبل ما تظهر في صفحة الفرص.',
+    },
+  },
+  story: {
+    badge: { en: 'Exchange', ar: 'التبادل' },
+    title: { en: 'Share your exchange story', ar: 'احكي تجربة التبادل بتاعتك' },
+    lead: {
+      en: 'Went on SCOPE or SCORE through BMSA? Tell the next students what it was like. The team reads every story before it appears on the Exchange page.',
+      ar: 'سافرت SCOPE أو SCORE مع بمسا؟ احكي للي جايين التجربة كانت عاملة إزاي. الفريق بيقرا كل تجربة قبل ما تظهر في صفحة التبادل.',
+    },
+  },
+};
+
+export function FormPage({ locale, formKey }: { locale: Locale; formKey: PublicFormKey }) {
+  const page = formPages[formKey];
+  return (
+    <main>
+      <PageHero locale={locale} badge={text(page.badge, locale)} title={text(page.title, locale)} lead={text(page.lead, locale)} />
+      <section className="site-section">
+        <div className="site-container">
+          <div className="form-card review-card">
+            <PublicForm formKey={formKey} locale={locale} />
           </div>
         </div>
       </section>

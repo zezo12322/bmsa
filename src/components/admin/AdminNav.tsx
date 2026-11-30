@@ -32,6 +32,9 @@ export default function AdminNav() {
       <Link href="/admin/exchange-applications" className={isActive('/admin/exchange-applications') ? 'active' : ''}>
         Exchange Applications
       </Link>
+      <Link href="/admin/inbox" className={isActive('/admin/inbox') ? 'active' : ''}>
+        Inbox
+      </Link>
       <Link href="/admin/orders" className={isActive('/admin/orders') ? 'active' : ''}>
         Orders
       </Link>

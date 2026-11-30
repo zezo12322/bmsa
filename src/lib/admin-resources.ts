@@ -218,7 +218,7 @@ export const adminResources: Record<string, AdminResource> = {
   'exchange-stories': {
     key: 'exchange-stories',
     title: 'Exchange Stories',
-    description: 'Stories from members who went on exchange, shown on the Exchange page. Publish only with the student’s permission.',
+    description: 'Stories from members who went on exchange, shown on the Exchange page. Stories sent through the website arrive as Draft: add a photo, flag and the other language, then tick Published.',
     table: 'bmsa_exchange_stories',
     titleField: 'student_name_en',
     subtitleField: 'country_en',
@@ -306,7 +306,7 @@ export const adminResources: Record<string, AdminResource> = {
   opportunities: {
     key: 'opportunities',
     title: 'Opportunities',
-    description: 'Open calls (OC calls, team recruitment, delegations). A call shows as open until its deadline, then moves to "Closed" by itself.',
+    description: 'Open calls (OC calls, team recruitment, delegations). A call shows as open until its deadline, then moves to "Closed" by itself. Opportunities suggested by visitors arrive as Draft: check the link, then tick Published.',
     table: 'bmsa_opportunities',
     titleField: 'title_en',
     subtitleField: 'tag_en',

@@ -41,6 +41,11 @@ export const siteCopy = {
       documents: 'Documents',
       verify: 'Verify a certificate',
       glossary: 'Glossary',
+      partners: 'Partner with us',
+      mentoring: 'Mentoring',
+      alumni: 'Alumni',
+      shareOpportunity: 'Share an opportunity',
+      shareStory: 'Share your exchange story',
     },
   },
   ar: {
@@ -71,6 +76,11 @@ export const siteCopy = {
       documents: 'الملفات والوثائق',
       verify: 'التحقق من شهادة',
       glossary: 'قاموس الاختصارات',
+      partners: 'اتعاون معانا',
+      mentoring: 'الـ Mentoring',
+      alumni: 'الخريجين',
+      shareOpportunity: 'ابعت فرصة',
+      shareStory: 'احكي تجربة التبادل',
     },
   },
 };
